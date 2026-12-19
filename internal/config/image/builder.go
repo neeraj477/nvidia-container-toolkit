@@ -87,9 +87,20 @@ func WithAnnotations(annotations map[string]string) Option {
 	}
 }
 
+// WithAnnotationsPrefixes sets the prefixes of the annotations that are used
+// to request CDI devices.
+// Empty prefixes are ignored, since an empty prefix would match every
+// annotation and request each annotation value as a device.
 func WithAnnotationsPrefixes(annotationsPrefixes ...string) Option {
 	return func(b *builder) error {
-		b.annotationsPrefixes = annotationsPrefixes
+		var prefixes []string
+		for _, prefix := range annotationsPrefixes {
+			if prefix == "" {
+				continue
+			}
+			prefixes = append(prefixes, prefix)
+		}
+		b.annotationsPrefixes = prefixes
 		return nil
 	}
 }

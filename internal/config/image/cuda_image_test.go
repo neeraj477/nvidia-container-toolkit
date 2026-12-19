@@ -830,6 +830,23 @@ func TestCDIDeviceRequestsFromAnnotations(t *testing.T) {
 			},
 			expectedDevices: []string{"example.com/device"},
 		},
+		{
+			description: "empty prefix is ignored",
+			prefixes:    []string{""},
+			annotations: map[string]string{
+				"io.kubernetes.cri.container-type": "container",
+				"prefix/foo":                       "example.com/device=bar",
+			},
+		},
+		{
+			description: "empty prefix is ignored with other prefixes",
+			prefixes:    []string{"prefix/", ""},
+			annotations: map[string]string{
+				"io.kubernetes.cri.container-type": "container",
+				"prefix/foo":                       "example.com/device=bar",
+			},
+			expectedDevices: []string{"example.com/device=bar"},
+		},
 	}
 
 	for _, tc := range testCases {
